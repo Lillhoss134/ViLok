@@ -30,6 +30,7 @@ from the package version. Existing tasks retain their positional grammar.
 | 1.1.0 | Approved, included in 1.2.0 | `candidate-library` | 1.0.0 plus [eight math, statistics and text calls](#math-statistics-and-text-added-in-110) |
 | 1.2.0 | Approved | Default (`candidate-library`) | 1.1.0 plus [thirteen text, statistics and math calls](library-catalog-1-2.md) |
 | 1.2.0-candidate | 1.2.0 plus sixteen opt-in aliases, not approved | Explicit `candidate-library-extended` | [Calls that repeat existing wording](library-extension.md#same-meaning-as-existing-wording) |
+| Exact integer helpers (candidate) | Seven opt-in integer calls, not approved | Explicit `candidate-integer-helpers` | [Candidate exact integer helpers](#candidate-exact-integer-helpers) |
 | No catalog | Compatibility opt-out | `--no-default-features` | Library calls are rejected before execution |
 
 The feature names are historical; `candidate-library` is now approved.
@@ -63,6 +64,36 @@ cargo run --locked -- run docs/design/library-catalog-1-2.vilok
 
 The sixteen opt-in aliases have separate [run instructions](library-extension.md);
 a successful opt-in run does not make them part of the approved 1.2.0 catalog.
+
+## Candidate exact integer helpers
+
+The default-off `candidate-integer-helpers` feature registers seven pure
+source calls: `integer.gcd`, `integer.lcm`, `integer.is_divisible`,
+`integer.sign`, `integer.is_even`, `integer.is_odd`, and `integer.is_prime`.
+All inputs must be whole Numbers in ViLok's signed 64-bit Number range.
+Fractional inputs and a zero divisor are catchable data errors; prototype
+overflow and shared step-budget failures stop the run. GCD/LCM reuse the
+checked helpers from the whole-number prototype and charge the shared runtime
+budget before each Euclidean division.
+
+`integer.is_prime` is a deterministic, bounded Miller-Rabin test over the
+positive signed Number range, using exact `u128` modular products and shared
+step charges. Negative values, zero and one return `no`; values below `2^63`
+are covered by the fixed 64-bit witness set. This operation has no external
+data or side effects.
+
+Related exact math is already registered and is not duplicated here:
+`math.factorial` is in catalog 1.1.0; `math.absolute`, `math.minimum`,
+`math.maximum` and `math.power` are existing opt-in `candidate-library-extended`
+calls. No existing `is_prime` implementation was present, so this candidate
+adds the explicitly requested bounded operation.
+
+The runnable machine-maintenance scheduling example is
+[integer-scheduling.vilok](../../examples/candidates/integer-scheduling.vilok):
+
+```sh
+cargo run --locked --features candidate-integer-helpers -- run examples/candidates/integer-scheduling.vilok
+```
 
 ## Text
 
