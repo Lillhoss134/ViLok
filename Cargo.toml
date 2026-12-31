@@ -46,3 +46,6 @@ candidate-uri-utils = ["candidate-library"]
 # Candidate bounded in-memory XML-like structured markup parser.
 # Default-off until approved by the maintainer.
 candidate-markup-data = ["candidate-library"]
+
+# Candidate source registry for exact whole-number helpers; default-off.
+candidate-integer-helpers = ["candidate-library"]
