@@ -30,6 +30,7 @@ from the package version. Existing tasks retain their positional grammar.
 | 1.1.0 | Approved, included in 1.2.0 | `candidate-library` | 1.0.0 plus [eight math, statistics and text calls](#math-statistics-and-text-added-in-110) |
 | 1.2.0 | Approved | Default (`candidate-library`) | 1.1.0 plus [thirteen text, statistics and math calls](library-catalog-1-2.md) |
 | 1.2.0-candidate | 1.2.0 plus sixteen opt-in aliases, not approved | Explicit `candidate-library-extended` | [Calls that repeat existing wording](library-extension.md#same-meaning-as-existing-wording) |
+| Numerical helpers (candidate) | Four opt-in exact engineering calls, not approved | Explicit `candidate-numerical-helpers` | [Exact numerical helpers](#opt-in-exact-numerical-helpers) |
 | No catalog | Compatibility opt-out | `--no-default-features` | Library calls are rejected before execution |
 
 The feature names are historical; `candidate-library` is now approved.
@@ -63,6 +64,34 @@ cargo run --locked -- run docs/design/library-catalog-1-2.vilok
 
 The sixteen opt-in aliases have separate [run instructions](library-extension.md);
 a successful opt-in run does not make them part of the approved 1.2.0 catalog.
+
+## Opt-in exact numerical helpers
+
+The default-off `candidate-numerical-helpers` feature adds four pure calls to
+the closed source library. These calls are proposals, not part of the
+approved catalog; enabling them does not alter release grammar or existing
+library names. They operate only on supplied Numbers and typed number lists.
+Each helper has a bounded input size and uses the shared execution and list
+budgets. Exact wide intermediate arithmetic is capped at 256 digits, 64
+decimal places and 1,000,000 work units; a final result that cannot fit a
+ViLok Number is reported as a catchable data error.
+
+| Call | Inputs | Semantics |
+| --- | --- | --- |
+| `numerics.polynomial` | list of coefficients, x | Evaluate coefficients ordered highest degree first with Horner's method; requires 1–256 coefficients. |
+| `numerics.sequence` | start, step, count | Produce up to 256 values using checked Number addition; count must be a whole number from 0 through 256. |
+| `numerics.interpolate` | x0, y0, x1, y1, x, places | Linear interpolation or extrapolation, rounded once to 0–10 decimal places, ties away from zero; x endpoints must differ. |
+| `numerics.trapezoidal_integral` | list of samples, spacing | Integrate 2–512 uniformly spaced supplied samples by the trapezoidal rule; the half-weight arithmetic is exact. |
+
+The calls have no implicit data source, floating-point conversion, or
+unbounded loop. Malformed kinds and arity fail during checking; empty or
+oversized inputs, invalid precision, coincident interpolation endpoints and
+Number overflow fail explicitly. The runnable calibration and sampled-load
+example is [numerical-engineering.vilok](../../examples/candidates/numerical-engineering.vilok):
+
+```sh
+cargo run --locked --features candidate-numerical-helpers -- run examples/candidates/numerical-engineering.vilok
+```
 
 ## Text
 

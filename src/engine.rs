@@ -6,6 +6,8 @@ mod library_json;
 #[cfg(feature = "candidate-markup-data")]
 mod library_markup;
 mod library_math;
+#[cfg(feature = "candidate-numerical-helpers")]
+mod library_numerics;
 #[cfg(feature = "candidate-pattern-matching")]
 mod library_pattern;
 mod library_stats;

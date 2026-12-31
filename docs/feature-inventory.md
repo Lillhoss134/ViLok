@@ -61,6 +61,7 @@ Compatibility: `count from ... to ... as place` remains accepted by the approved
 | Diagnostics JSON | `vilok diagnostics file.vilok` |
 | Condition candidates | `otherwise if`, `is between`, `is empty` |
 | Library aliases (1.2.0-candidate) | 16 `math.*`, `stats.*` and `text.*` calls that repeat existing wording, behind the opt-in `candidate-library-extended` feature ([list](design/library-extension.md#same-meaning-as-existing-wording)) |
+| Exact numerical helpers | `numerics.polynomial`, `numerics.sequence`, `numerics.interpolate`, and `numerics.trapezoidal_integral`, behind `candidate-numerical-helpers` ([details](design/pure-library-source.md#opt-in-exact-numerical-helpers)) |
 | Type inspection | `type of value`; static checks `is a number`, `is text`, `is a boolean/list/record` |
 
 The forms in this table run in the shared interpreter, but they must remain

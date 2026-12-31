@@ -1,0 +1,15 @@
+note Exact polynomial calibration, sensor interpolation and sampled area.
+
+set calibration to list of 2, 3, 1
+set response to library numerics.polynomial using calibration, 4
+show response
+
+set interpolated to library numerics.interpolate using 0, 0, 10, 30, 4, 2
+show interpolated
+
+set load_samples to list of 0, 2, 4, 2, 0
+set area to library numerics.trapezoidal_integral using load_samples, 0.5
+show area
+
+set setpoints to library numerics.sequence using 10, 5, 4
+show item 4 of setpoints
