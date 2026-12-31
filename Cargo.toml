@@ -35,6 +35,9 @@ candidate-library = ["candidate-dictionaries", "candidate-nested-collections", "
 # decides on them; implies the approved pure library.
 candidate-library-extended = ["candidate-library"]
 
+# Experimental local graph analysis. Calls operate on supplied number lists
+# and typed edge tables; this source surface is not enabled by default.
+candidate-graph-library = ["candidate-library"]
 # Candidate bounded pattern matching (classes, find, count, extract, replace).
 # Default-off until approved by the maintainer.
 candidate-pattern-matching = ["candidate-library"]
