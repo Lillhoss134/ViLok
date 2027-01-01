@@ -186,6 +186,64 @@ impl Fixed {
             .map(|_| ())
             .map_err(|e| e.to_string().into())
     }
+
+    pub(super) fn number_values(&self, budget: &RunBudget) -> Result<Vec<Decimal>, Fault> {
+        if !matches!(self.kind, FixedKind::Numbers | FixedKind::Matrix) {
+            return Err("Expected a numeric fixed collection.".into());
+        }
+        budget
+            .charge_steps(self.slots.len().saturating_add(1))
+            .map_err(|e| e.to_string())?;
+        let mut values = Vec::new();
+        values
+            .try_reserve_exact(self.slots.len())
+            .map_err(|_| Fault::from("Could not reserve numeric collection values."))?;
+        for index in 0..self.slots.len() {
+            let element = self.slots.get(index).map_err(|e| e.to_string())?;
+            let ListElement::Decimal(number) = element else {
+                return Err(Fault::from("A numeric collection contained a non-number."));
+            };
+            values.push(*number);
+        }
+        Ok(values)
+    }
+
+    pub(super) fn from_matrix_values(
+        rows: usize,
+        columns: usize,
+        values: Vec<Decimal>,
+        budget: &RunBudget,
+    ) -> Result<Self, Fault> {
+        let limits = ListLimits::default();
+        let len = checked_dimensions(
+            rows,
+            columns,
+            MatrixLimits {
+                max_elements: limits.max_elements,
+                ..MatrixLimits::default()
+            },
+        )?;
+        if values.len() != len {
+            return Err(Fault::from(
+                "Matrix result does not match its declared shape.",
+            ));
+        }
+        budget
+            .charge_steps(len.saturating_add(1))
+            .map_err(|e| e.to_string())?;
+        let mut slots = List::new_typed(ElementKind::Decimal, limits, budget);
+        for number in values {
+            slots
+                .add(ListElement::Decimal(number))
+                .map_err(|e| e.to_string())?;
+        }
+        Ok(Self {
+            kind: FixedKind::Matrix,
+            first: rows,
+            columns,
+            slots,
+        })
+    }
 }
 
 fn matrix_number(matrix: &Fixed, row: usize, column: usize) -> Result<Decimal, Fault> {

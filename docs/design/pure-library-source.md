@@ -294,6 +294,7 @@ The following links are explicitly **not** additional catalog entries.
 | --- | --- |
 | Dates and times | [Calendar dates](../calendar-dates.md), [time of day](../time-of-day.md) and [durations](../duration.md): proposal-only, no runnable public syntax |
 | Scheduling | [Local interval merging](interval-merge.md): isolated prototype, not callable |
+| Matrix and vector analysis | [Candidate exact matrix and vector calls](matrix-library.md): source-callable only with `candidate-matrix-library`; not part of the approved catalog |
 | Formatting | [Named text formatting](../text-format.md) and [unified formatting](../unified-format.md): proposal-only, no runnable public syntax |
 | Numeric statistics | [Approved core statistics](../stats-library.md) use ordinary expressions, not library calls; qualified math/statistics in [1.1.0](#math-statistics-and-text-added-in-110) and [1.2.0](library-catalog-1-2.md) are approved; other aliases remain opt-in |
 | Collections | [Approved collection examples](combined-collection-source.vilok) use normal source syntax; [collections and ranges](../collections-ranges-surface.md) describes a separate proposal |

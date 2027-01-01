@@ -57,6 +57,9 @@ pub(super) fn signature(name: &str) -> Option<(Vec<Kind>, Kind)> {
         "json" => library_json::signature(name),
         "csv" => library_csv::signature(name),
         "units" => library_units::signature(name),
+        "matrix" | "vector" if cfg!(feature = "candidate-matrix-library") => {
+            library_matrix::signature(name)
+        }
         "math" if available(name) => library_math::signature(name),
         "stats" if available(name) => library_stats::signature(name),
         #[cfg(feature = "candidate-pattern-matching")]
@@ -108,6 +111,7 @@ pub(super) fn call(
         Some("json") => library_json::call(name, args, value_limit, budget),
         Some("csv") => library_csv::call(name, args, value_limit, budget),
         Some("units") => library_units::call(name, args, value_limit, budget),
+        Some("matrix" | "vector") => library_matrix::call(name, args, budget),
         #[cfg(feature = "candidate-pattern-matching")]
         Some("pattern") => library_pattern::call(name, args, value_limit, budget),
         #[cfg(feature = "candidate-uri-utils")]

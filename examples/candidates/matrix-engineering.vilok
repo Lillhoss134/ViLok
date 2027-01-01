@@ -1,0 +1,22 @@
+note Solve the two node-voltage equations for a small resistive network.
+set conductance to matrix of 2 rows and 2 columns filled with 0
+set cell 1, 1 of conductance to 4
+set cell 1, 2 of conductance to -1
+set cell 2, 1 of conductance to -1
+set cell 2, 2 of conductance to 3
+set current to list of 7, 2
+
+set voltages to library matrix.solve using conductance, current, 4
+show item 1 of voltages
+show item 2 of voltages
+show library matrix.determinant using conductance
+show library matrix.trace using conductance
+
+set inverse to library matrix.inverse using conductance, 4
+show cell 1, 1 of inverse
+show cell 1, 2 of inverse
+show library matrix.is_square using inverse
+
+set direction to list of 3, 4
+show library vector.dot using direction, direction
+show library vector.norm using direction, 4

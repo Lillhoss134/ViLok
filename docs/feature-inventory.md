@@ -62,6 +62,7 @@ Compatibility: `count from ... to ... as place` remains accepted by the approved
 | Condition candidates | `otherwise if`, `is between`, `is empty` |
 | Library aliases (1.2.0-candidate) | 16 `math.*`, `stats.*` and `text.*` calls that repeat existing wording, behind the opt-in `candidate-library-extended` feature ([list](design/library-extension.md#same-meaning-as-existing-wording)) |
 | Type inspection | `type of value`; static checks `is a number`, `is text`, `is a boolean/list/record` |
+| Exact matrix and vector library | `matrix.identity`, `matrix.diagonal`, square checks, trace, determinant, inverse, solve and checked vector operations behind opt-in `candidate-matrix-library` ([details](design/matrix-library.md)) |
 
 The forms in this table run in the shared interpreter, but they must remain
 proposal-only until [decisions.md](decisions.md) records explicit approval.
